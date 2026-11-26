@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Authorization — FrameSpike</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f111a; color: #f0f4fc; text-align: center; padding: 60px 20px; }
+    .card { max-width: 600px; margin: 0 auto; background: #181c2b; padding: 40px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+    h1 { color: #00f2fe; margin-top: 0; }
+    .code-box { background: #0b0d14; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 16px; color: #4facfe; word-break: break-all; margin: 20px 0; border: 1px solid #333; }
+    button { background: linear-gradient(135deg, #00f2fe, #4facfe); color: #000; font-weight: bold; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+    button:hover { opacity: 0.9; }
+    .success { color: #10b981; font-weight: bold; margin-top: 15px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>✓ TikTok Authorization Successful!</h1>
+    <p>Copy the authorization code below and paste it into your FrameSpike terminal:</p>
+    <div id="codeDisplay" class="code-box">Loading code...</div>
+    <button onclick="copyCode()">Copy Code</button>
+    <div id="copySuccess" class="success">Copied to clipboard!</div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const display = document.getElementById('codeDisplay');
+    if (code) {
+      display.innerText = code;
+    } else {
+      display.innerText = "No code found in URL. Please retry authorization.";
+    }
+
+    function copyCode() {
+      if (code) {
+        navigator.clipboard.writeText(code);
+        document.getElementById('copySuccess').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
